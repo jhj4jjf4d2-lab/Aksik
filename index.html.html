@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💖 Котики приглашение</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffffff);
+    overflow-x: hidden;
+    color: #444;
+}
+
+/* smooth step transitions */
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s ease;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    text-align: center;
+}
+
+h1 {
+    color: #ff6fae;
+}
+
+/* buttons */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.btn-yes {
+    background: #ff7fbf;
+    color: white;
+}
+
+.btn-no {
+    background: #ddd;
+}
+
+/* emojis food */
+.emoji {
+    font-size: 30px;
+    cursor: pointer;
+    margin: 6px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.selected {
+    transform: scale(1.4) rotate(-5deg);
+}
+
+/* floating hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: #ff6fae;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* cats animation */
+.cat {
+    position: fixed;
+    bottom: -40px;
+    font-size: 30px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    100% { transform: translateY(-110vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+
+/* fade in title */
+h1 {
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🐱💖 Привет, солнышко 💖🐱</h1>
+
+    <div class="card" id="step1">
+        <p>У меня есть один очень важный вопрос...</p>
+        <button class="btn-yes" onclick="go(2)">💌 Нажми сюда</button>
+    </div>
+
+    <div class="card hidden" id="step2">
+        <h2>Ты пойдёшь со мной на свидание? 🥺👉👈</h2>
+        <button class="btn-yes" onclick="go(3)">Да 💖</button>
+        <button class="btn-no" onclick="no()">Нет 🙈</button>
+    </div>
+
+    <div class="card hidden" id="step3">
+        <h2>Когда тебе удобно? 📅</h2>
+        <input type="date" id="date"><br><br>
+
+        <h3>Время ⏰</h3>
+        <select id="time">
+            <option>10:00 ☀️</option>
+            <option>13:00 🌤</option>
+            <option>18:00 🌆</option>
+            <option>20:00 🌙</option>
+        </select>
+
+        <br><br>
+        <button class="btn-yes" onclick="go(4)">Дальше 💖</button>
+    </div>
+
+    <div class="card hidden" id="step4">
+        <h2>Что поедим? 🍽</h2>
+
+        <div onclick="toggle(this)" class="emoji">🍕</div>
+        <div onclick="toggle(this)" class="emoji">🍣</div>
+        <div onclick="toggle(this)" class="emoji">🍔</div>
+        <div onclick="toggle(this)" class="emoji">🍜</div>
+        <div onclick="toggle(this)" class="emoji">🍰</div>
+        <div onclick="toggle(this)" class="emoji">☕</div>
+
+        <br><br>
+        <button class="btn-yes" onclick="finish()">Готово 💖</button>
+    </div>
+
+    <div class="card hidden" id="step5">
+        <h2>Урааа! 💖🐱</h2>
+        <p>Я очень жду нашей встречи 🐾✨</p>
+    </div>
+
+</div>
+
+<script>
+
+function go(step){
+    for(let i=1;i<=5;i++){
+        document.getElementById("step"+i).classList.add("hidden");
+    }
+    document.getElementById("step"+step).classList.remove("hidden");
+}
+
+function no(){
+    alert("🐱 Ой... я всё равно буду ждать тебя 💖");
+}
+
+function toggle(el){
+    el.classList.toggle("selected");
+}
+
+function finish(){
+    go(5);
+    hearts();
+    cats();
+}
+
+/* hearts */
+function hearts(){
+    setInterval(()=>{
+        let h = document.createElement("div");
+        h.innerHTML = "💖";
+        h.className = "heart";
+        h.style.left = Math.random()*100 + "vw";
+        h.style.fontSize = (10 + Math.random()*20)+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    },200);
+}
+
+/* cats */
+function cats(){
+    setInterval(()=>{
+        let c = document.createElement("div");
+        c.innerHTML = "🐱";
+        c.className = "cat";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.fontSize = (20 + Math.random()*20)+"px";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),6000);
+    },400);
+}
+
+</script>
+
+</body>
+</html>
